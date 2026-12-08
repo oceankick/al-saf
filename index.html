@@ -2,4 +2,157 @@
 <h1> Web Sitme Hoş Geldiniz<h1>
 <h1> BU SİTEDE KUR'AN DİNLEYEBİLİR VEYA KUR'AN OKUYABİLİRSİNİZ<h1>
 <img height="800" src="https://img.magnific.com/free-psd/open-holy-book-traditional-wooden-stand_84443-72055.jpg?semt=ais_hybrid&w=740&q=80" alt="Resim açıklaması">
-  
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kur'an-ı Kerim Dinle</title>
+<style>
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#0c0c0c;
+  color:#f5e6c0;
+  font-family:Georgia,serif;
+}
+header {
+  text-align:center;
+  padding:55px 15px;
+  background:linear-gradient(#40321b,#0c0c0c);
+}
+header h1 {color:#d8b45c;font-size:35px}
+.gold {color:#d8b45c}
+.container {max-width:750px;margin:auto;padding:20px}
+.panel {
+  background:#191919;
+  border:1px solid #80632e;
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:25px;
+}
+input {
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #b99548;
+  background:#222;
+  color:white;
+  font-size:16px;
+}
+button {
+  background:#c6a04b;
+  color:#111;
+  padding:12px 20px;
+  border:0;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.surah {
+  display:flex;
+  justify-content:space-between;
+  width:100%;
+  padding:13px;
+  margin:4px 0;
+  background:#242019;
+  color:#f5e6c0;
+  border:1px solid #40351e;
+  text-align:left;
+}
+.surah:hover {background:#594522}
+audio {width:100%;margin-top:15px}
+footer {
+  text-align:center;
+  padding:25px;
+  color:#b99548;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="gold" style="font-size:40px">☪</div>
+  <p>BİSMİLLAHİRRAHMANİRRAHİM</p>
+  <h1>Kur'an-ı Kerim Dinle</h1>
+  <p>Kalplere huzur veren tilavetler</p>
+</header>
+
+<div class="container">
+
+<section class="panel" style="text-align:center">
+  <h2 class="gold">Şimdi Dinliyorsun</h2>
+  <div style="font-size:45px">﷽</div>
+  <h2 id="title">Fâtiha Suresi</h2>
+  <p id="info">1. Sure</p>
+  <audio id="player" controls></audio>
+  <p class="gold">Kâri: Mishary Rashid Alafasy</p>
+</section>
+
+<section>
+  <h2 class="gold">📖 Sureler</h2>
+  <input id="search" placeholder="Sure ara...">
+  <div id="list" class="panel"></div>
+</section>
+
+</div>
+
+<footer>
+  ☪ Allah'ın kelamı gönüllere huzur versin.
+</footer>
+
+<script>
+const names = [
+"Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide",
+"En'âm","A'râf","Enfâl","Tevbe","Yûnus",
+"Hûd","Yûsuf","Ra'd","İbrâhîm","Hicr",
+"Nahl","İsrâ","Kehf","Meryem","Tâhâ",
+"Enbiyâ","Hac","Mü'minûn","Nûr","Furkân",
+"Şuarâ","Neml","Kasas","Ankebût","Rûm",
+"Lokmân","Secde","Ahzâb","Sebe","Fâtır",
+"Yâsîn","Sâffât","Sâd","Zümer","Mü'min",
+"Fussilet","Şûrâ","Zuhruf","Duhân","Câsiye",
+"Ahkâf","Muhammed","Fetih","Hucurât","Kâf",
+"Zâriyât","Tûr","Necm","Kamer","Rahmân",
+"Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine",
+"Saff","Cum'a","Münâfikûn","Teğâbün","Talâk",
+"Tahrîm","Mülk","Kalem","Hâkka","Meâric",
+"Nûh","Cin","Müzzemmil","Müddessir","Kıyâmet",
+"İnsân","Mürselât","Nebe","Nâziât","Abese",
+"Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc",
+"Târık","A'lâ","Gâşiye","Fecr","Beled",
+"Şems","Leyl","Duhâ","İnşirâh","Tîn",
+"Alak","Kadr","Beyyine","Zilzâl","Âdiyât",
+"Kâria","Tekâsür","Asr","Hümeze","Fîl",
+"Kureyş","Mâûn","Kevser","Kâfirûn","Nasr",
+"Tebbet","İhlâs","Felak","Nâs"
+];
+
+const list=document.getElementById("list");
+const player=document.getElementById("player");
+
+function showSurahs(filter="") {
+ list.innerHTML="";
+ names.forEach((name,index)=>{
+  if(!name.toLocaleLowerCase("tr").includes(filter.toLocaleLowerCase("tr"))) return;
+  const btn=document.createElement("button");
+  btn.className="surah";
+  btn.innerHTML="<span>"+(index+1)+". "+name+" Suresi</span><span>▶</span>";
+  btn.onclick=()=>{
+   document.getElementById("title").textContent=name+" Suresi";
+   document.getElementById("info").textContent=(index+1)+". Sure";
+   player.src="https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/"+(index+1)+".mp3";
+   player.play().catch(()=>alert("Ses yüklenemedi. İnternet bağlantını kontrol et."));
+  };
+  list.appendChild(btn);
+ });
+}
+
+document.getElementById("search").addEventListener("input",e=>{
+ showSurahs(e.target.value);
+});
+
+showSurahs();
+</script>
+</body>
+</html>
